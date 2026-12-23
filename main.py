@@ -206,9 +206,12 @@ def spill_and_mug():
         ellipse(cx, cy, r, r * 0.7, COFFEE)
     # the damning trail: wet paw-prints from puddle to the cat,
     # kept on the rug's pale ring where the judge can actually see them
-    pawprint(512, 946, 1.0, -1.25, COFFEE)
-    pawprint(438, 932, 0.95, -1.05, COFFEE, 0.9)
-    pawprint(372, 946, 0.9, -1.3, COFFEE, 0.75)
+    pawprint(522, 958, 1.0, -1.25, COFFEE)
+    pawprint(446, 950, 0.95, -1.05, COFFEE, 0.9)
+    pawprint(376, 960, 0.9, -1.3, COFFEE, 0.75)
+    # one last drip still falling from the mug's mouth
+    line(742, 862, 736, 896, 10, COFFEE)
+    ellipse(735, 904, 9, 13, COFFEE)
     # toppled mug on its side, mouth toward the spill
     poly([(742, 742), (934, 700), (962, 842), (770, 884)], TEAL)
     poly([(742, 742), (934, 700), (944, 756), (752, 798)], (86, 190, 190))
@@ -282,8 +285,12 @@ def cat():
         ellipse(cx - 8, 420, 5, 5, WHITE, 0.9)
         ring(cx, 430, 47, 56, 6, INK, 0.85, 0, 3.3, 6.1)  # upper lid
     # raised brows: who, me?
-    line(214, 348, 300, 330, 11, FUR_D)
-    line(446, 348, 360, 330, 11, FUR_D)
+    line(224, 354, 292, 340, 9, FUR_D)
+    line(436, 354, 368, 340, 9, FUR_D)
+    # a single nervous sweat drop gives the game away
+    poly([(500, 356), (482, 392), (518, 392)], (120, 200, 235))
+    ellipse(500, 392, 18, 16, (120, 200, 235))
+    ellipse(493, 388, 6, 8, WHITE, 0.8)
     # nose and a very small, very flat mouth
     poly([(312, 496), (348, 496), (330, 518)], PINK)
     line(330, 518, 330, 532, 5, INK, 0.8)
@@ -310,18 +317,21 @@ def cat():
         ellipse(x, y, 30, 25, FUR)
         if i % 9 in (4, 5):
             ellipse(x, y, 31, 26, FUR_D, 0.85)
-    ellipse(528, 900, 34, 27, CREAM)
+    ellipse(448, 898, 34, 27, CREAM)
     # crooked halo: it slipped, somehow, on its own
     ring(318, 222, 92, 26, 15, GOLD, 1.0, -0.14)
     ring(318, 222, 92, 26, 6, (255, 232, 150), 0.9, -0.14)
+    for sx, sy in ((196, 196), (442, 182), (402, 252)):   # halo sparkles
+        line(sx - 13, sy, sx + 13, sy, 5, GOLD)
+        line(sx, sy - 13, sx, sy + 13, 5, GOLD)
 
 
 def speech():
     # the official statement
-    poly([(612, 300), (700, 392), (664, 296)], WHITE)
+    poly([(612, 300), (700, 392), (664, 296)], (232, 210, 182))
+    rrect(554, 158, 428, 158, 42, (232, 210, 182))    # soft drop shadow
+    poly([(606, 294), (694, 386), (658, 290)], WHITE)
     rrect(548, 150, 428, 158, 42, WHITE)
-    rrect(548, 150, 428, 158, 42, WHITE)
-    ring(762, 229, 214, 79, 5, (226, 205, 180), 0.0)
     text("IT FELL", 762, 184, 7, INK)
     text("BY ITSELF.", 762, 244, 7, INK)
 
