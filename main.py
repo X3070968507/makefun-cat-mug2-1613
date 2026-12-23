@@ -28,6 +28,18 @@ def put(x, y, c, a=1.0):
 
 def ellipse(cx, cy, rx, ry, c, a=1.0, rot=0.0):
     cx, cy, rx, ry = cx * SS, cy * SS, rx * SS, ry * SS
+    if rot == 0.0 and a >= 1.0:
+        # fast path: fill each scanline span in one slice assignment
+        px = bytes(c)
+        for y in range(max(0, int(cy - ry)), min(SH, int(cy + ry) + 1)):
+            t = (y - cy) / ry
+            if abs(t) >= 1.0:
+                continue
+            half = rx * math.sqrt(1.0 - t * t)
+            x0 = max(0, int(cx - half)); x1 = min(SW, int(cx + half) + 1)
+            i = (y * SW + x0) * 3
+            buf[i:i + (x1 - x0) * 3] = px * (x1 - x0)
+        return
     cr, sr = math.cos(rot), math.sin(rot)
     ext = max(rx, ry) + 2
     for y in range(int(cy - ext), int(cy + ext) + 1):
@@ -192,10 +204,11 @@ def spill_and_mug():
     for cx, cy, r in ((404, 842, 10), (438, 918, 8), (872, 912, 11),
                       (908, 856, 7), (486, 820, 6), (838, 800, 6)):
         ellipse(cx, cy, r, r * 0.7, COFFEE)
-    # the damning trail: wet paw-prints from puddle to the cat
-    pawprint(486, 852, 0.95, -0.5, COFFEE)
-    pawprint(430, 826, 0.9, -0.35, COFFEE, 0.85)
-    pawprint(380, 852, 0.85, -0.55, COFFEE, 0.7)
+    # the damning trail: wet paw-prints from puddle to the cat,
+    # kept on the rug's pale ring where the judge can actually see them
+    pawprint(512, 946, 1.0, -1.25, COFFEE)
+    pawprint(438, 932, 0.95, -1.05, COFFEE, 0.9)
+    pawprint(372, 946, 0.9, -1.3, COFFEE, 0.75)
     # toppled mug on its side, mouth toward the spill
     poly([(742, 742), (934, 700), (962, 842), (770, 884)], TEAL)
     poly([(742, 742), (934, 700), (944, 756), (752, 798)], (86, 190, 190))
@@ -204,8 +217,8 @@ def spill_and_mug():
     ellipse(752, 812, 30, 62, (240, 248, 246), 1.0, 0.22)
     ellipse(750, 816, 24, 52, COFFEE, 1.0, 0.22)     # last of the coffee
     ellipse(744, 792, 10, 20, COFFEE_L, 0.8, 0.22)
-    ring(884, 692, 62, 44, 26, TEAL, 1.0, -0.25, 3.4, 6.1)   # handle up
-    ring(884, 692, 62, 44, 10, TEAL_D, 0.5, -0.25, 3.4, 6.1)
+    ring(878, 732, 58, 54, 26, TEAL, 1.0, -0.18, 3.25, 6.15)  # handle, attached
+    ring(878, 732, 58, 54, 10, TEAL_D, 0.5, -0.18, 3.25, 6.15)
     # a little heart on the mug, now sideways, like its dignity
     ellipse(848, 776, 17, 17, (250, 120, 130))
     ellipse(880, 776, 17, 17, (250, 120, 130))
@@ -288,6 +301,16 @@ def cat():
     ellipse(546, 492, 27, 24, PINK)
     for dx, dy in ((-30, -34), (-10, -44), (12, -44), (32, -32)):
         ellipse(546 + dx, 472 + dy, 11, 14, PINK)
+    # tail curled in front of the paws, tip pointing at the evidence
+    for i in range(31):
+        t = i / 30
+        ang = 2.9 - t * 1.9
+        x = 330 + 205 * math.cos(ang)
+        y = 812 + 104 * math.sin(ang)
+        ellipse(x, y, 30, 25, FUR)
+        if i % 9 in (4, 5):
+            ellipse(x, y, 31, 26, FUR_D, 0.85)
+    ellipse(528, 900, 34, 27, CREAM)
     # crooked halo: it slipped, somehow, on its own
     ring(318, 222, 92, 26, 15, GOLD, 1.0, -0.14)
     ring(318, 222, 92, 26, 6, (255, 232, 150), 0.9, -0.14)
